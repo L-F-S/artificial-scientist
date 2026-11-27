@@ -20,7 +20,7 @@ If any check fails, the script lists every hit as file:line and writes nothing.
 Generated paths are replaced as a whole on success; every other file in the repository
 (README, docs/, example/, tools/) is left untouched.
 
-Usage: set NETCOS_ROOT and AS_ROOT below once, then run
+Usage: set NETCOS_ROOT in tools/local.py (gitignored, one per machine), then run
     python tools/export_from_instance.py
 and review the result with `git diff` before committing.
 """
@@ -31,8 +31,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-# --- parameters (edit once) ------------------------------------------------------------
-NETCOS_ROOT = Path(r"G:\Il mio Drive\Professionale\Ricerca\Assegno di ricerca - Universita di Catania\netcos")
+# --- parameters ------------------------------------------------------------------------
+# NETCOS_ROOT is machine-specific: it is read from tools/local.py (gitignored), one line:
+#     NETCOS_ROOT = r"/path/to/netcos"
+try:
+    from local import NETCOS_ROOT
+except ImportError:
+    sys.exit('tools/local.py not found: create it with the line  NETCOS_ROOT = r"/path/to/netcos"')
+NETCOS_ROOT = Path(NETCOS_ROOT)
 AS_ROOT = Path(__file__).resolve().parents[1]
 DENYLIST = NETCOS_ROOT / "admin" / "export_denylist.txt"
 
