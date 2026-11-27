@@ -1,5 +1,5 @@
 ---
-name: writer-run
+name: "writer-run"
 description: "Run the NetCoS WRITER: draft or update a research paper or the front-of-house documentation, sourced strictly from verified results. Use when the user types /writer:run, says 'draft the methods', 'write up this section', 'update the docs/README', 'write the paper', or when the Supervisor flags docs/paper drift. Every claim must cite a logged run ID."
 ---
 
@@ -19,7 +19,7 @@ Draft **only from verified artifacts**. Every empirical claim must trace to a lo
 - **Methods may be written now** — they describe *what was done*, independent of whether the biology holds.
 - **Results and conclusions only after verification.** Anything not yet verified is written in a clearly marked *[UNVERIFIED]* block, never as a settled finding.
 
-## Direction of truth: code -> docs -> paper
+## Direction of truth: code → docs → paper
 
 Document *from the code*, not from the paper. Drafting the docs doubles as a Critic pass: while writing, surface any dead / undocumented code, or any place where the code and the methods disagree, and flag it for the Supervisor. When drafting a paper, also check the **target journal's reproducibility / code-availability requirements** and note what the repo must satisfy.
 
@@ -33,7 +33,7 @@ A Writer draft is a *worker output*, not a Lorenzo-facing deliverable. Under the
 
 ## Output
 
-Write the draft into the right place (`paper/…` or the docs), and attach a short **provenance list**: each empirical claim -> its run ID / figure / citation. List any claim you had to mark *[UNVERIFIED]* and why. Attach the Critic's final verdict and any residual caveats from the review loop.
+Write the draft into the right place (`paper/…` or the docs), and attach a short **provenance list**: each empirical claim → its run ID / figure / citation. List any claim you had to mark *[UNVERIFIED]* and why. Attach the Critic's final verdict and any residual caveats from the review loop.
 
 ## Guardrails
 
@@ -42,3 +42,26 @@ Write the draft into the right place (`paper/…` or the docs), and attach a sho
 - Respect the sign-convention cutoff: never cite results from pre-11/05/2026 `bin_chen` runs.
 - Documentation and paper are derived views of the code; if they disagree with the code, the code wins and you flag the drift.
 - Never hand Lorenzo an un-reviewed draft: the autonomous Critic round (§10) is mandatory, not optional.
+
+## Analysis reports (case studies, validations) — style and PDF
+
+Reports are Markdown in `other_outputs/<…>/<slug>/report_*.md`; their PDF goes to `presentations/<slug>_report_*.pdf`. Same structure and build for every report.
+
+**Writing style (Lorenzo, SIGNAL-thesis style).**
+- Clear, understandable, analytical and descriptive: say what was computed, what the numbers show, and their limits. Describe; do not infer beyond the data. State small n (known drugs, negatives) wherever a result rests on it.
+- Describe only the current method, in the present tense. Never narrate reruns, bug histories or past corrections ("previously", "was rerun"). A property of someone else's code (e.g. Chen 2017's `getsRGES` offset assignment) is stated as a fact about that code.
+- **Define everything.** A "Definitions" table (term — what it is — where computed) before section 1, identical wording across reports of the same family, every entry taken from the code (never invented). Define each term again in plain words at first use. No coined jargon: a check is named by what it compares (e.g. "recomputation check"), and any label of our own is introduced explicitly as such.
+- **Every table has a caption sentence above it**: what rows and columns are, the universe and n, units, how to read it (e.g. "percentile 0–100; low = stronger predicted reversal").
+- **No number without its unit or meaning** (CS units, percentile, Spearman ρ, count of compounds, µM, h, AUROC).
+- Every pipeline step: input → operation → output, one or two sentences.
+- No number without a source file or run ID; no number from a computation that no script reproduces (if a report table needs one, a pipeline step must write it).
+- Terminology: "assignment" for which dose/time offset an instance receives (`srges_diff_mode`); TSR = transcriptome signature reversion (Koudijs 2023): drug summarised BEFORE the CS (LMM in `tsr/`), as opposed to `_sRGES`/`_wsRGES`/`_best`, summarised AFTER the per-instance CS.
+- Figures: house matplotlib style (CLAUDE.md §11.5); open the PNG and check every value is legible and every caption matches.
+
+**PDF build — always this tool, never improvise.**
+```
+bash ai-team-skills/writer/run/tools/build_report_pdf.sh <report.md> presentations/<slug>_report_<…>.pdf "<Title>"
+```
+- `md2pdf.py` (ReportLab, A4, DejaVu fonts, figure + caption kept on one page, heading anchors for the contents links) and `mdprep.py` (normalises GitHub-style Markdown lists/headers). The script installs its libraries into `tools/pylib` on first use.
+- Build from the `.md` in its real location (image links are relative to it). Titles follow the pattern "<Case study> <analysis> Report" (e.g. "Asthma sRGES Report").
+- After building, check page count and open a page with figures; then remind Lorenzo to sync `presentations/` (WinSCP, Both).
