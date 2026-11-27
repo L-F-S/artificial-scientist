@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "path": "skills/admin"
+    },
+    {
+      "path": "skills/critic"
+    },
+    {
+      "path": "skills/curator"
+    },
+    {
+      "path": "skills/supervisor"
+    },
+    {
+      "path": "skills/writer"
+    }
+  ]
+}

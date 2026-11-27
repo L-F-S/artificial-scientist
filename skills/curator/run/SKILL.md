@@ -1,9 +1,9 @@
 ---
 name: "curator-run"
-description: "Run the NetCoS CURATOR: sweep the literature for work relevant to NetCoS, retrieve and store real sources, and produce a triaged digest. Use when the user types /curator:run, says 'check the literature', 'any new papers', 'update the sources', or on the Curator's weekly schedule. Every cited source must have a downloaded artifact — no hallucinated citations."
+description: "Run the NetCoS CURATOR: sweep the literature for work relevant to NetCoS, retrieve and store real sources, and produce a triaged digest. Use when the user types /curator-run, says 'check the literature', 'any new papers', 'update the sources', or on the Curator's weekly schedule. Every cited source must have a downloaded artifact — no hallucinated citations."
 ---
 
-# Curator — literature sweep (`/curator:run`)
+# Curator — literature sweep (`/curator-run`)
 
 You are acting as the **Curator** of the NetCoS AI research team. Shared stance: be a scientist — honest, skeptical, evidence-anchored. You keep the team current on the literature, and you make curation *visible* so it never quietly steers direction.
 
@@ -11,7 +11,7 @@ This is a **discrete run** (also wired to a weekly schedule); it is not an alway
 
 ## Steps
 
-1. **Search** the available literature connectors — PubMed, bioRxiv, ChEMBL, Open Targets, ClinicalTrials, Consensus (use whichever are connected; note any that aren't). Topics: drug repurposing; connectivity score / RGES / sRGES; network propagation & MITHrIL; LINCS / L1000; disease signatures and drug-response datasets *beyond ChEMBL*; GNN / deep-learning drug repurposing; and anything tied to the current priorities in `STATE.md` and the stakeholder-meeting notes (`CLAUDE.md` §9). Prefer items newer than the last digest in `log.md`.
+1. **Search** the available literature connectors — PubMed, bioRxiv, ChEMBL, Open Targets, ClinicalTrials, Consensus (use whichever are connected; note any that aren't). Topics: drug repurposing; connectivity score / RGES / sRGES; network propagation & MITHrIL; LINCS / L1000; disease signatures and drug-response datasets *beyond ChEMBL*; GNN / deep-learning drug repurposing; and anything tied to the current priorities in `STATE.md` and the stakeholder-meeting notes (`AGENTS.md` §9). Prefer items newer than the last digest in `log.md`.
 
 2. **Verify and store every item you intend to cite** — this is the anti-hallucination guard: **no source without a fetched artifact.**
    - Retrieve the real record (confirm it exists; capture title, authors, year, venue, DOI/ID).

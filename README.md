@@ -2,7 +2,7 @@
 
 **An agentic research-team framework for computational biology, developed on [NetCoS](https://github.com/knowmics-lab/netcos).**
 
-Artificial Scientist (AS) reproduces a **team of computational and data scientists**: a Supervisor, Students, a Critic, a Curator, a Writer, and an Admin that maintains the team itself. They are Claude agents working alongside a human scientist, and they share one non-negotiable stance: **every agent follows the scientific method.** They form hypotheses, look for disconfirming evidence, anchor every claim to data, quantify instead of asserting, and never present an unverified result as a finding. The agents are defined less by what they can do than by the scientific discipline they are held to. It is not a model or a library. It is an **operating manual plus a set of agent skills**, coordinated entirely through plain files. It runs on Claude (Cowork / Claude Code). Its first and current instance is [NetCoS](https://github.com/knowmics-lab/netcos), a network-enhanced connectivity-score pipeline for drug repurposing (Knowmics Lab, University of Catania).
+Artificial Scientist (AS) reproduces a **team of computational and data scientists**: a Supervisor, Students, a Critic, a Curator, a Writer, and an Admin that maintains the team itself. They are AI agents working alongside a human scientist, and they share one non-negotiable stance: **every agent follows the scientific method.** They form hypotheses, look for disconfirming evidence, anchor every claim to data, quantify instead of asserting, and never present an unverified result as a finding. The agents are defined less by what they can do than by the scientific discipline they are held to. It is not a model or a library. It is an **operating manual plus a set of agent skills**, coordinated entirely through plain files. It is agent-agnostic: it uses the open `AGENTS.md` + `SKILL.md` standards and runs on Claude Code / Cowork, Google Antigravity, Codex, Cursor, or any compatible coding agent. Its first and current instance is [NetCoS](https://github.com/knowmics-lab/netcos), a network-enhanced connectivity-score pipeline for drug repurposing (Knowmics Lab, University of Catania).
 
 > Status (October 2026): **Phase 0 complete, Phase 1 active.** All six agents have run on real research material. The scheduled cadence (weekly literature sweep, weekly review) is not yet built, on purpose: see [Phases](#phases).
 
@@ -69,23 +69,27 @@ These are recorded in the instance's Admin log and STATE, which are written by t
 ## What is in this repository
 
 ```
-AS.md                  The operating manual: public sections of the NetCoS CLAUDE.md   (generated)
+AS.md                  The operating manual: public sections of the NetCoS AGENTS.md   (generated)
 skills/                Source of the eight agent skills, as used on NetCoS             (generated)
+.agents/skills.json    Skill manifest for agents that discover skills via .agents/     (generated)
 example/               A fictional instance: what STATE, log and the Admin files look like
 docs/design.md         Design rationale and the "why we are NOT doing X" list
 tools/                 The export script
 ```
 
-**How it stays in sync.** The [NetCoS](https://github.com/knowmics-lab/netcos) project folder is the single source of truth. Its `CLAUDE.md` is split by construction: §1–8 and §10 describe the team and must stay publishable, while §9 and §11 hold instance-specific facts and house conventions and stay private. `tools/export_from_instance.py` copies the public sections and the skill sources here. Before writing anything, it checks every file against a private denylist (people, unpublished collaborations, private files) and validates skill frontmatter. On any hit it writes nothing and lists the offending lines. Files marked *generated* are never edited by hand.
+**How it stays in sync.** The [NetCoS](https://github.com/knowmics-lab/netcos) project folder is the single source of truth. Its `AGENTS.md` (with a 1-line `CLAUDE.md` shim containing `@AGENTS.md`) is split by construction: §1–8 and §10 describe the team and must stay publishable, while §9 and §11 hold instance-specific facts and house conventions and stay private. `tools/export_from_instance.py` copies the public sections and the skill sources here. Before writing anything, it checks every file against a private denylist (people, unpublished collaborations, private files) and validates skill frontmatter. On any hit it writes nothing and lists the offending lines. Files marked *generated* are never edited by hand.
 
 The skills are published as they run on NetCoS, so they still mention its paths and conventions. Generalising them is a deliberate later step, once more agents have been exercised. Abstracting before then would mean abstracting guesses.
 
 ## Using it on your own project
 
-1. Copy `AS.md` into your project as `CLAUDE.md` and replace the NetCoS-specific references. Add your own §9 (instance facts) and §11 (house conventions).
+1. Copy `AS.md` into your project as `AGENTS.md` and replace the NetCoS-specific references. Add your own §9 (instance facts) and §11 (house conventions).
+   - **Using Claude Code?** Also add a 1-line `CLAUDE.md` containing `@AGENTS.md` so Claude loads the same file with zero duplication.
 2. Create `instructions/STATE.md`, `instructions/log.md` and `admin/` following [`example/`](example/).
-3. Install the skills from `skills/` in Claude (Settings → Capabilities), adapting paths.
-4. Start every session with `supervisor-open` and end it with `supervisor-close`.
+3. Wire up the skills from `skills/` (adapting paths to your project):
+   - **Antigravity / `.agents/`-compatible agents:** copy `.agents/skills.json` (pointing to your skill folders) and add `AGENTS.md`, `CLAUDE.md`, and `.agents/` to `.gitignore` to keep the §2 wall intact.
+   - **Claude (Cowork / Claude Code):** install the skills from `skills/` (Settings → Capabilities, or via your local skills folder).
+4. Start every session with `/supervisor-open` and end it with `/supervisor-close`.
 
 ## Author
 
