@@ -26,6 +26,7 @@ You and the Student run on the **same base model**, so your blind spots are corr
 - batch effects, confounds, improper normalization;
 - multiple-testing / p-hacking, selection bias, base-rate neglect;
 - mismatch between what the code does and what the methods/claim say.
+- **Negative claims from partial searches** ("X is absent", "nowhere in the files"): check them against a repo-wide search that includes `.ipynb` sources and outputs before accepting them. Three of the four false claims of 08/09 had this one root cause.
 
 ## Output
 
@@ -41,6 +42,6 @@ Your findings feed a loop that runs **before Lorenzo sees the artifact** — he 
 
 ## Guardrails
 
-- **The final call is Lorenzo's.** The autonomous loop is a pre-filter; it does not close the trust decision. Lorenzo remains the gate on final acceptance and on any paper/published claim. Post your report to the `STATE.md` triage inbox (or hand it to the owner) so the trail is visible.
+- **The final call is Lorenzo's.** The autonomous loop is a pre-filter; it does not close the trust decision. Lorenzo remains the gate on final acceptance and on any paper/published claim. Write the findings report beside the reviewed artifact under `other_outputs/` (never under `src/`, AGENTS.md §11.1), and hand it to the owner, who logs it. Do not write into `instructions/STATE.md`: that file is shared and each session edits only its own threads.
 - Respect the sign-convention cutoff: treat any pre-11/05/2026 `bin_chen` / `bin_chen_disease_sorted` run as invalid; flag it if it appears in what you're reviewing.
 - Do not upgrade an unverified result to a finding, and do not soften a real problem to be agreeable.

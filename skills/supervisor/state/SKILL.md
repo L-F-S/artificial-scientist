@@ -17,7 +17,7 @@ Paths are relative to the NetCoS repo root.
    - the stakeholder-meeting notes named in `AGENTS.md` §9 — the current stakeholder asks and deadlines (this frames what the supervisor cares about).
    - `AGENTS.md` §9 and the persistent memory index — for the settled conventions that *constrain what may be claimed* (e.g. the sign-convention cutoff). Read these as limits on the report, not as material for it.
 
-2. **Write the report as continuous prose** to `NetCoS_project_status_<YYYY-MM-DD>.txt` at the repo root. **No markdown**: no headers with `#`, no bullet points, no numbered lists, no bold. Paragraphs and plain section titles on their own lines only. Cover, in this order:
+2. **Write the report as continuous prose** to `presentations/NetCoS_project_status_<YYYY-MM-DD>.txt`. That folder is gitignored, so the report is never committed. **No markdown**: no headers with `#`, no bullet points, no numbered lists, no bold. Paragraphs and plain section titles on their own lines only. Cover, in this order:
    - A short summary of what NetCoS is and where the effort stands.
    - Where each stakeholder priority stands, honestly (pipeline ready vs. decisive validation not yet run).
    - What is done and **verified** — kept strictly separate from what is pending.

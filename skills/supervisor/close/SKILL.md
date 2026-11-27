@@ -29,7 +29,9 @@ Paths are relative to the NetCoS repo root. Read `AGENTS.md` §9.2 before touchi
 
 4. **Durable facts:** if a settled convention or a new gotcha emerged, propose the line for `AGENTS.md` §9/§11 (Lorenzo approves). Keep volatile "what I'm doing this month" in STATE.
 
-5. **Git:** if front-of-house files changed (code, docs, notebooks), run `git status`, then commit and push them yourself (small commits, never `git add .`, nothing backstage or under the Don'ts paths). Show Lorenzo the exact commands you ran, each with a one-line explanation.
+5. **Git:** if front-of-house files changed (code, docs, notebooks), run `git status`, then commit and push them yourself (small commits, never `git add .`, nothing backstage or under the Don'ts paths). Never stage `.claude/settings.local.json`, `data/`, `instructions/`, `tsr/log_data/` or the machine-local config file under `src/`, and never anything in `presentations/`, `paper/` or `imgs/` (gitignored, synced by hand). Show Lorenzo the exact commands you ran, each with a one-line explanation.
+
+6. **Sync reminder:** if this session produced files in `imgs/`, `paper/` or `presentations/`, remind Lorenzo to sync them to Drive with WinSCP (Both; never "Delete files").
 
 
 ## Guardrails

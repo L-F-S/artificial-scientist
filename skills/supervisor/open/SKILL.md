@@ -15,6 +15,7 @@ Paths are relative to the NetCoS repo root (the folder currently open). If a fil
    - `AGENTS.md` — the team operating manual and rules.
    - `instructions/log.md` — the last few days only (the tail), not the whole file. This is the most current source of truth; if it disagrees with `AGENTS.md`, trust the log.
    - the meeting notes named in `AGENTS.md` §9 (all NetCoS-relevant meetings: stakeholders and collaborators) — at least every entry since the last log entry; current direction and what stakeholders and collaborators are asking for.
+   - **Freshness of the meeting notes:** run `stat -c '%s bytes, modified %y' instructions/log_of_all_meetings.md` and find the date of its last dated entry. Read every entry newer than STATE's "Ultimo aggiornamento" date in full, never from a truncated view or a snippet. If the file holds entries newer than that date, say so under Changed.
    - `instructions/STATE.md` — the current whiteboard: active threads, open bugs, verified results, pending/unverified, stale, priorities, the team roster, and the Curator inbox.
    - The persistent memory index for this project.
 

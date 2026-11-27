@@ -42,6 +42,8 @@ Write the draft into the right place (`paper/…` or the docs), and attach a sho
 - Respect the sign-convention cutoff: never cite results from pre-11/05/2026 `bin_chen` runs.
 - Documentation and paper are derived views of the code; if they disagree with the code, the code wins and you flag the drift.
 - Never hand Lorenzo an un-reviewed draft: the autonomous Critic round (§10) is mandatory, not optional.
+- **The wall (AGENTS.md §2) applies to every front-of-house file**: README, `docs/`, docstrings, and any text that could leave the building. None may mention the agent team, the operating manual, backstage files or people.
+- **Docstrings follow AGENTS.md §11.4**: what the code does, in the present tense, with inputs, outputs and usage. No dates, history, motivation, verdicts, or people.
 
 ## Analysis reports (case studies, validations) — style and PDF
 
