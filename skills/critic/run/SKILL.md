@@ -26,6 +26,7 @@ You and the Student run on the **same base model**, so your blind spots are corr
 - batch effects, confounds, improper normalization;
 - multiple-testing / p-hacking, selection bias, base-rate neglect;
 - mismatch between what the code does and what the methods/claim say.
+- **Repeats of an error Lorenzo has already corrected.** Before the verdict, search `instructions/log.md`, `AGENTS.md` §9 and the agent's persistent memory (if any) for corrections Lorenzo made on the artifact's topic (data sources, method names, cutoffs, wording Lorenzo rejected), and check the artifact — including text carried over from older reports — against each one. A repeated correction is at least *major*. (Missed on 30/11–01/12: two rounds passed a report that repeated a framing corrected on 24/11.)
 - **Negative claims from partial searches** ("X is absent", "nowhere in the files"): check them against a repo-wide search that includes `.ipynb` sources and outputs before accepting them. Three of the four false claims of 08/09 had this one root cause.
 
 ## Output
